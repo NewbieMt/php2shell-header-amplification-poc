@@ -1,0 +1,82 @@
+<div class="hero-banner">
+    <div>
+        <h1>Trung Tâm Điều Hành & Kiểm Thử Dịch Vụ Web</h1>
+    </div>
+    <div class="hero-actions">
+        <button type="button" class="btn btn-outline" id="btn-refresh-specs">Làm mới thông số</button>
+    </div>
+</div>
+
+<!-- Thẻ thống kê nhanh -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <span class="stat-label">Phiên bản PHP</span>
+        <strong class="stat-value" id="spec-php-version">{{PHP_VERSION}}</strong>
+        <span class="stat-sub">Runtime Engine</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Địa chỉ Client</span>
+        <strong class="stat-value" id="spec-client-ip">{{CLIENT_IP}}</strong>
+        <span class="stat-sub">Remote Address</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Tệp đã tải lên</span>
+        <strong class="stat-value" id="stat-upload-count">{{UPLOAD_COUNT}}</strong>
+        <span class="stat-sub">Trong phiên hiện tại</span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Sự kiện hệ thống</span>
+        <strong class="stat-value" id="stat-log-count">{{LOG_COUNT}}</strong>
+        <span class="stat-sub">Nhật ký được lưu</span>
+    </div>
+</div>
+
+<!-- Lưới chi tiết hệ thống & kiểm tra kết nối -->
+<div class="content-grid">
+    <div class="card">
+        <div class="card-header">
+            <h2>Thông Số Cấu Hình Máy Chủ (php.ini)</h2>
+            <span class="badge {{UPLOAD_PROGRESS_CLASS}}" id="spec-progress-badge">{{UPLOAD_PROGRESS_STATUS}}</span>
+        </div>
+        <ul class="spec-list">
+            <li>
+                <span class="spec-name">Server Software</span>
+                <code class="spec-code" id="spec-server-software">{{SERVER_SOFTWARE}}</code>
+            </li>
+            <li>
+                <span class="spec-name">Memory Limit</span>
+                <code class="spec-code" id="spec-memory-limit">{{MEMORY_LIMIT}}</code>
+            </li>
+            <li>
+                <span class="spec-name">Upload Max Filesize</span>
+                <code class="spec-code" id="spec-upload-max">{{UPLOAD_MAX_FILESIZE}}</code>
+            </li>
+            <li>
+                <span class="spec-name">Post Max Size</span>
+                <code class="spec-code" id="spec-post-max">{{POST_MAX_SIZE}}</code>
+            </li>
+            <li>
+                <span class="spec-name">Session Upload Progress</span>
+                <code class="spec-code" id="spec-upload-progress">{{UPLOAD_PROGRESS_STATUS}}</code>
+            </li>
+            <li>
+                <span class="spec-name">PHPSESSID</span>
+                <code class="spec-code" title="{{SESSION_ID_FULL}}" id="spec-session-id">{{SESSION_ID_SHORT}}</code>
+            </li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Công Cụ Kiểm Tra HTTP Header & Kết Nối</h2>
+        </div>
+        <p class="card-desc">Gửi yêu cầu kiểm tra nhanh tới endpoint nội bộ <code>api.php</code> để xác minh độ trễ và trạng thái phiên làm việc.</p>
+        <div class="form-group">
+            <label for="ping-target">Chuỗi dữ liệu kiểm thử (Echo Payload):</label>
+            <input type="text" id="ping-target" class="form-control" value="ping-check-anm-2026" placeholder="Nhập chuỗi bất kỳ...">
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-ping-test">Gửi Gói Kiểm Tra (AJAX)</button>
+        <pre class="console-box" id="ping-result">Sẵn sàng nhận lệnh kiểm tra...</pre>
+    </div>
+</div>
+

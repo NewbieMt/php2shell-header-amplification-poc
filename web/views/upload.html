@@ -1,0 +1,55 @@
+<div class="content-grid">
+    <!-- Form tải tệp -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Tải Lên Báo Cáo / Tệp Kiểm Thử</h2>
+        </div>
+        <p class="card-desc">Hỗ trợ cả hai chế độ: gửi form truyền thống (POST trực tiếp) hoặc tải lên bất đồng bộ qua <code>api.php</code>.</p>
+
+        <form id="upload-form" action="index.php" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="attachment-input">Chọn tệp tin đính kèm:</label>
+                <label for="attachment-input" class="dropzone" id="dropzone-area">
+                    <div class="dropzone-icon">&#8682;</div>
+                    <div class="dropzone-title" id="dropzone-filename">Kéo thả tệp vào đây hoặc nhấp để chọn tệp</div>
+                    <div class="dropzone-hint">Hỗ trợ mọi định dạng tệp phục vụ kiểm thử</div>
+                </label>
+                <input type="file" id="attachment-input" name="attachment" class="hidden-file-input">
+            </div>
+
+            <div class="form-group">
+                <label for="upload-note">Ghi chú kiểm thử (tuỳ chọn):</label>
+                <input type="text" id="upload-note" name="note" class="form-control" placeholder="Ví dụ: Kiểm thử upload progress / báo cáo lab...">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Tải Lên Ngay</button>
+            </div>
+        </form>
+
+        <div id="upload-alert-box"></div>
+    </div>
+
+    <!-- Danh sách tệp đã tải lên -->
+    <div class="card">
+        <div class="card-header">
+            <h2>Lịch Sử Tệp Đã Nhận Trong Phiên</h2>
+        </div>
+        <div class="table-wrapper">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Tên tệp</th>
+                        <th>Kích thước</th>
+                        <th>Ghi chú</th>
+                        <th>Thời gian</th>
+                    </tr>
+                </thead>
+                <tbody id="uploaded-files-tbody">
+                    {{UPLOADED_FILES_ROWS}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

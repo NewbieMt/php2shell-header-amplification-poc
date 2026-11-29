@@ -1,0 +1,25 @@
+<div class="card">
+    <div class="card-header">
+        <h2>Nhật Ký Hoạt Động Hệ Thống</h2>
+        <div class="header-controls">
+            <input type="search" id="log-search-input" class="form-control form-control-sm" placeholder="Lọc nhật ký...">
+            <button type="button" class="btn btn-danger btn-sm" id="btn-clear-logs">Xóa Nhật Ký</button>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table" id="logs-table">
+            <thead>
+                <tr>
+                    <th style="width: 110px;">Thời gian</th>
+                    <th style="width: 120px;">Phân loại</th>
+                    <th>Chi tiết sự kiện</th>
+                </tr>
+            </thead>
+            <tbody id="logs-tbody">
+                {{ACTIVITY_LOGS_ROWS}}
+            </tbody>
+        </table>
+    </div>
+</div>
+

@@ -1,0 +1,14 @@
+services:
+  web-lab:
+    image: newbiemt/anm-php-lab:latest
+    container_name: anm-php-lab
+    ports:
+      - "8386:80"
+    volumes:
+      - ./web:/var/www/html
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+

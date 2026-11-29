@@ -1,0 +1,21 @@
+# Bảo mật cho Apache trên aaPanel / VPS
+
+# Ngăn chặn duyệt thư mục
+Options -Indexes
+
+# Chặn truy cập trực tiếp vào các thư mục logic và template
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Chặn truy cập trực tiếp vào thư mục config, includes, views
+    RewriteRule ^(config|includes|views)/ - [F,L,NC]
+</IfModule>
+
+# Bảo vệ các file ẩn (.htaccess, .env, .git...)
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Cấu hình file mặc định
+DirectoryIndex index.php index.html
