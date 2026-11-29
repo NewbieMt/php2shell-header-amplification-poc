@@ -1,4 +1,7 @@
-# ANM PHP Lab
+# ANM PHP Lab (Header Amplification Research)
+
+**Disclaimer:** For educational and authorized research purposes in isolated lab environments only.  
+**Tuyen bo mien tru trach nhiem:** Tai lieu va ma nguon chi phuc vu muc dich hoc tap va nghien cuu duoc cap phep trong moi truong lab co lap.
 
 Author / Tac gia: NewbieMt  
 Docker Hub: https://hub.docker.com/r/newbiemt/anm-php-lab
@@ -37,8 +40,12 @@ Kho luu tru nay cung cap moi truong lab Docker (Apache + PHP 8.5.11) cung cac sc
    docker compose down
    ```
 
-### Luu y
-Du an nay chi phuc vu muc dich hoc tap, nghien cuu va kiem thu trong moi truong lab co lap. Nguoi su dung tu chiu trach nhiem tuan thu phap luat va chi thu nghiem tren he thong duoc cap phep.
+### Nguon tham khao va ghi nhan tac gia goc
+Nghien cuu nay duoc xay dung va doi chieu dua tren cac cong bo va kho luu tru goc:
+- **Phat hien goc:** Ryan Austin (Calif) phoi hop cung OpenAI, va phat hien doc lap boi Wiz Research.
+- **9bie** (`php2shell-bypass-aslr-exp`, commit `17e98ee8`): Nghien cuu chuoi A1/B1 session OOM va ky thuat ASLR bypass goc.
+- **dinosn** (`php-cve-2026-10961x-lab-poc`, commit `b1e41991`): Ha tang lab, offset profiles va cac script hieu chuan.
+- **Cookiengineer** (`actual-php2shell`, commit `1d5208ba`): Nghien cuu CVE-2026-109618 (co che incomplete bucket).
 
 ---
 
@@ -74,6 +81,9 @@ This repository provides a Dockerized lab environment (Apache + PHP 8.5.11) alon
    docker compose down
    ```
 
-### Disclaimer
-This project is intended strictly for educational, research, and authorized testing purposes within isolated lab environments. Users are responsible for complying with applicable laws and obtaining proper authorization before testing any system.
-
+### References & Credits
+This work builds upon and references the following original discoveries and repositories:
+- **Original Discovery:** Ryan Austin (Calif) in collaboration with OpenAI, and independently by Wiz Research.
+- **9bie** (`php2shell-bypass-aslr-exp`, commit `17e98ee8`): A1/B1 session OOM chain and original ASLR bypass research.
+- **dinosn** (`php-cve-2026-10961x-lab-poc`, commit `b1e41991`): Lab infrastructure, offset profiles, and calibration scripts.
+- **Cookiengineer** (`actual-php2shell`, commit `1d5208ba`): CVE-2026-109618 research (incomplete bucket mechanism).
