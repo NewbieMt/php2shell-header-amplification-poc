@@ -17,8 +17,13 @@ Kho luu tru nay cung cap moi truong lab Docker (Apache + PHP 8.5.11) cung cac sc
 - `docker-compose.yml`: Khoi chay container `anm-php-lab` tu image `newbiemt/anm-php-lab:latest`, mo cong `8386:80` va mount thu muc `web/`.
 - `web/`: Ma nguon web duoc mount vao `/var/www/html` trong container.
 - `verify_env.sh`: Kiem tra phien ban PHP, ma bam `libphp.so`, cau hinh `php.ini`, Apache MPM, glibc va kernel.
+- `gdb/gdb_calibrate.gdb`: Script GDB ho tro do dac va hieu chuan lai cac offset tren moi truong khac.
 - `header_chain.py`: Script thu nghiem xu ly chuoi header.
 - `rce.py`: Script thu nghiem chinh tren moi truong lab.
+
+### Yeu cau he thong
+- Docker & Docker Compose
+- Python 3: **No external dependencies (Python 3 stdlib only)** (`socket`, `struct`, `argparse`, `ssl`, `urllib.parse`).
 
 ### Huong dan su dung
 1. Khoi dong moi truong lab:
@@ -58,8 +63,13 @@ This repository provides a Dockerized lab environment (Apache + PHP 8.5.11) alon
 - `docker-compose.yml`: Runs the `anm-php-lab` container from `newbiemt/anm-php-lab:latest`, exposes port `8386:80`, and mounts `web/`.
 - `web/`: Web root mounted to `/var/www/html` inside the container.
 - `verify_env.sh`: Verifies PHP version, `libphp.so` SHA-256 checksum, `php.ini` settings, Apache MPM configuration, glibc, and kernel version.
+- `gdb/gdb_calibrate.gdb`: GDB script for measuring and calibrating offsets on different target environments.
 - `header_chain.py`: Script for testing header chain handling.
 - `rce.py`: Main research script for the lab environment.
+
+### Requirements
+- Docker & Docker Compose
+- Python 3: **No external dependencies (Python 3 stdlib only)** (`socket`, `struct`, `argparse`, `ssl`, `urllib.parse`).
 
 ### Usage
 1. Start the lab environment:
