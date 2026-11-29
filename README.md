@@ -25,6 +25,13 @@ Kho luu tru nay cung cap moi truong lab Docker (Apache + PHP 8.5.11) cung cac sc
 - Docker & Docker Compose
 - Python 3: **No external dependencies (Python 3 stdlib only)** (`socket`, `struct`, `argparse`, `ssl`, `urllib.parse`).
 
+### Minh bach ve Docker Image
+De dam bao tinh minh bach va kha nang tai lap, image `newbiemt/anm-php-lab:latest` duoc build tu base `ubuntu:24.04` va bien dich truc tiep tu ma nguon chinh thuc `php/php-src` (tag `php-8.5.11`, commit `678778973bb4d4185c06ef1320de50f1a975d3c8`) voi cac cau hinh sau:
+- **Compiler flags:** `CFLAGS="-O2 -g -fno-omit-frame-pointer -fcf-protection=none"` cung `--with-apxs2=/usr/bin/apxs`.
+- **Apache MPM Prefork:** `StartServers 5`, `MinSpareServers 5`, `MaxSpareServers 10`, `MaxRequestWorkers 150`, `MaxConnectionsPerChild 0`.
+- **php.ini:** `memory_limit = 128M`, `post_max_size = 8M`, `upload_max_filesize = 2M`, `max_file_uploads = 20`, `max_input_vars = 1000`, `max_input_nesting_level = 64`, `display_errors = Off`, `log_errors = On`, `session.upload_progress.enabled = On`, `session.upload_progress.cleanup = On`.
+- **Kiem chung binary:** Chay `./verify_env.sh` de doi chieu SHA-256 cua `/usr/lib/apache2/modules/libphp.so` (`ecd97e302e8cb3fd106c0541410256ad6597cb6410166beee0ab773ff4974b36`).
+
 ### Huong dan su dung
 1. Khoi dong moi truong lab:
    ```bash
@@ -70,6 +77,13 @@ This repository provides a Dockerized lab environment (Apache + PHP 8.5.11) alon
 ### Requirements
 - Docker & Docker Compose
 - Python 3: **No external dependencies (Python 3 stdlib only)** (`socket`, `struct`, `argparse`, `ssl`, `urllib.parse`).
+
+### Docker Image Transparency
+For transparency and reproducibility, `newbiemt/anm-php-lab:latest` is built on `ubuntu:24.04` and compiled directly from the official `php/php-src` repository (tag `php-8.5.11`, commit `678778973bb4d4185c06ef1320de50f1a975d3c8`) with the following configuration:
+- **Compiler flags:** `CFLAGS="-O2 -g -fno-omit-frame-pointer -fcf-protection=none"` with `--with-apxs2=/usr/bin/apxs`.
+- **Apache MPM Prefork:** `StartServers 5`, `MinSpareServers 5`, `MaxSpareServers 10`, `MaxRequestWorkers 150`, `MaxConnectionsPerChild 0`.
+- **php.ini:** `memory_limit = 128M`, `post_max_size = 8M`, `upload_max_filesize = 2M`, `max_file_uploads = 20`, `max_input_vars = 1000`, `max_input_nesting_level = 64`, `display_errors = Off`, `log_errors = On`, `session.upload_progress.enabled = On`, `session.upload_progress.cleanup = On`.
+- **Binary verification:** Run `./verify_env.sh` to verify the SHA-256 checksum of `/usr/lib/apache2/modules/libphp.so` (`ecd97e302e8cb3fd106c0541410256ad6597cb6410166beee0ab773ff4974b36`).
 
 ### Usage
 1. Start the lab environment:
