@@ -1,4 +1,3 @@
-# ANM PHP Lab (Header Amplification Research)
 
 **Disclaimer:** For educational and authorized research purposes in isolated lab environments only.  
 **Tuyen bo mien tru trach nhiem:** Tai lieu va ma nguon chi phuc vu muc dich hoc tap va nghien cuu duoc cap phep trong moi truong lab co lap.
